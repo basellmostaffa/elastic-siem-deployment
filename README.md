@@ -58,7 +58,7 @@ Before writing any detection, I confirmed the target telemetry was
 actually arriving. Filtering Discover for `event.code: "4625"` (failed 
 logon) returned live events from the endpoints.
 
-![Discover events](discover-events.png)
+![Discover events](discover-events.jpg)
 
 This step matters: a rule that never fires is indistinguishable from a 
 rule with no data behind it. Confirming ingestion first separates a 
@@ -93,7 +93,7 @@ this is a threshold rule, not a single-event match.
 I validated the rule by reproducing the attack: multiple consecutive 
 failed logons against the `basel` and `mostafa` accounts.
 
-![Detection alert](detection-alert.png)
+![Detection alert](detection-alert.jpg)
 
 The rule fired, generating an alert (Risk Score 72) that correctly 
 identified the targeted account and the failure count. Pipeline confirmed 
