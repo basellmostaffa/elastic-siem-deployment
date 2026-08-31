@@ -31,7 +31,7 @@ Elasticsearch and Kibana were deployed on an Ubuntu Server VM. Both
 services were confirmed active and enabled through `systemctl` before 
 any agents were connected — a stable core comes first.
 
-![Services running](01-services-status.png)
+![Services running](services-status.png)
 
 Elasticsearch active, Kibana active — the foundation the rest of the 
 pipeline depends on.
@@ -44,7 +44,7 @@ Elastic Fleet was used for centralized agent management. Elastic Agents
 were deployed across the domain — both domain controllers and all client 
 machines — and enrolled under Fleet-managed policies.
 
-![Fleet agents](02-fleet-agents.png)
+![Fleet agents](fleet-agents.png)
 
 All six agents reporting **Healthy**, ingesting the `system.security` 
 data stream. Centralized management means adding a log source later is a 
@@ -58,7 +58,7 @@ Before writing any detection, I confirmed the target telemetry was
 actually arriving. Filtering Discover for `event.code: "4625"` (failed 
 logon) returned live events from the endpoints.
 
-![Discover events](03-discover-events.png)
+![Discover events](discover-events.png)
 
 This step matters: a rule that never fires is indistinguishable from a 
 rule with no data behind it. Confirming ingestion first separates a 
@@ -93,7 +93,7 @@ this is a threshold rule, not a single-event match.
 I validated the rule by reproducing the attack: multiple consecutive 
 failed logons against the `basel` and `mostafa` accounts.
 
-![Detection alert](04-detection-alert.png)
+![Detection alert](detection-alert.png)
 
 The rule fired, generating an alert (Risk Score 72) that correctly 
 identified the targeted account and the failure count. Pipeline confirmed 
