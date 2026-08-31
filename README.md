@@ -31,7 +31,7 @@ Elasticsearch and Kibana were deployed on an Ubuntu Server VM. Both
 services were confirmed active and enabled through `systemctl` before 
 any agents were connected — a stable core comes first.
 
-![Services running](services-status.png)
+![Services running](service-status.png)
 
 Elasticsearch active, Kibana active — the foundation the rest of the 
 pipeline depends on.
